@@ -270,3 +270,13 @@ def test_application_metadata_can_be_cleared(tmp_path):
     assert application["resume_version"] == ""
     assert application["cover_letter"] == ""
     assert application["follow_up_date"] == ""
+
+
+def test_application_can_be_deleted_without_deleting_job(tmp_path):
+    path = str(tmp_path / "delete-app.db")
+    db.init_db(path)
+    job_id = db.add_job(path, "Dev", "Acme", "Python")
+    db.set_application(path, job_id, "Saved")
+    db.delete_application(path, job_id)
+    assert db.get_application(path, job_id) is None
+    assert len(db.list_jobs(path)) == 1

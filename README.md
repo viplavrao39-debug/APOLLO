@@ -1,17 +1,20 @@
-# APOLLO: AI-Assisted Job Discovery and Application Tracker
+# APOLLO: AI-Powered Job Discovery and Application Assistant
 
-APOLLO helps a job seeker find relevant roles, measure how well their resume fits each one, prepare tailored application materials, and track every application. It is built with Python and Streamlit, uses SQLite for storage, and runs entirely on the user's machine with no paid APIs.
+APOLLO is a local-first job-search workspace for discovering roles, analysing resume
+compatibility, preparing application documents and tracking an application pipeline.
+It uses Streamlit, SQLite and free local processing with no mandatory paid APIs.
 
-**Design principle:** APOLLO never submits an application. It prepares materials and records progress. The user reviews every match and makes every submission.
+**Design principle:** APOLLO never submits an application or bypasses website controls.
+The user reviews every match and makes every submission.
 
 ## Features
 
 - **Resume intelligence:** reads PDF, DOCX, and TXT resumes with PyMuPDF and python-docx, then extracts skills, the highest education level, and years of experience.
-- **Job import:** loads listings from CSV or JSON files the user downloads, or from manual entry. Invalid rows are reported, not silently dropped.
+- **Job discovery:** uses permitted public Remotive and Arbeitnow feeds, plus CSV/JSON imports and manual entry. Every listing retains its original URL and source.
 - **Job matching:** scores each job from 0 to 100 using a weighted formula (below). Each score shows its components and the skills the candidate is missing.
 - **Application materials:** drafts a tailored summary and cover letter from the saved profile and the job description, then exports a DOCX file. Drafts use only facts the user provided.
-- **Application tracker:** statuses from Saved to Offer, with notes and match scores saved in SQLite.
-- **Dashboard:** counts of jobs and applications, a status breakdown, and average match score by status.
+- **Application tracker:** tracks Saved through Offer, plus assessments, follow-up dates, notes and resume versions.
+- **Dashboard:** shows jobs, strong matches, applications prepared/submitted, pending work, interviews, rejections and offers.
 
 ## How the match score works
 
@@ -28,13 +31,17 @@ Weights are in `core/config.py` and can be changed. Skills carry the most weight
 
 ## Tech stack
 
-Python 3.12 · Streamlit · SQLite · PyMuPDF · python-docx · scikit-learn · pandas · pytest
+Python 3.11+ · Streamlit · SQLite · PyMuPDF · python-docx · scikit-learn · pandas · requests · pytest
 
 ## Project structure
 
 ```
-apollo/
-├── app.py                 Streamlit interface (five pages)
+APOLLO/
+├── app.py                 Streamlit entry point
+├── app/
+│   ├── main.py            Eight-page SaaS application
+│   ├── components/        Shared styling
+│   └── services/          Discovery and resume analysis
 ├── core/
 │   ├── config.py          Score weights, skill vocabulary, education levels
 │   ├── db.py              SQLite schema and queries
@@ -42,7 +49,7 @@ apollo/
 │   ├── matcher.py         Weighted job scoring and ranking
 │   ├── tailor.py          Summary, cover letter, and DOCX export
 │   └── jobs.py            Listing import and filtering
-├── tests/test_core.py     15 unit tests
+├── tests/test_core.py     Core regression tests
 └── sample_data/           Example job listings for a first run
 ```
 

@@ -332,6 +332,11 @@ def applications_page():
             db.log_activity(DB_PATH, "application_updated",
                             f"{status}: {job['title']} at {job['company']}")
             st.success("Application saved.")
+        if existing and st.button("Delete this application record", type="secondary"):
+            db.delete_application(DB_PATH, job["id"])
+            db.log_activity(DB_PATH, "application_deleted",
+                            f"Deleted application record for {job['title']} at {job['company']}")
+            st.rerun()
 
 
 def settings_page():

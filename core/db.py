@@ -228,6 +228,11 @@ def get_application(db_path, job_id):
     return dict(row) if row else None
 
 
+def delete_application(db_path, job_id):
+    with connect(db_path) as conn:
+        conn.execute("DELETE FROM applications WHERE job_id = ?", (job_id,))
+
+
 # ---------- generated records ----------
 
 def save_resume(db_path, filename, resume_text, analysis=None):
